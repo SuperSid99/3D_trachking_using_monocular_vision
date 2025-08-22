@@ -2,6 +2,7 @@
 
 import { Github, Menu , Globe} from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
@@ -9,10 +10,10 @@ export default function NavBar() {
   return (
     <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-neutral-950/60 border-b border-neutral-900">
       <nav className="container-x flex h-14 items-center justify-between">
-        <a href="/" className="flex items-center gap-2 font-semibold">
+      <Link href="/" className="flex items-center gap-2 font-semibold">
           <span className="h-3 w-3 rounded-full bg-blue-500 inline-block" />
           Monocular 3D Tracking
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-2">

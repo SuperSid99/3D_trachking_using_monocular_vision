@@ -12,7 +12,7 @@ import ErrorText from "@/components/ErrorText";
 
 export default function Home() {
 const [file, setFile] = useState<File | null>(null);
-const [videoUrl, setVideoUrl] = useState<string | null>(null);
+// const [videoUrl, setVideoUrl] = useState<string | null>(null);
 const [processing, setProcessing] = useState(false);
 const [progress, setProgress] = useState(0);
 // Demo trajectory ON by default
@@ -21,12 +21,12 @@ const [trajectory, setTrajectory] = useState<TrajectoryPoint[] | null>(generateH
 
 function onPick(f?: File) {
 if (!f) {
-setFile(null); setVideoUrl(null); setProgress(0);
+// setFile(null); setVideoUrl(null); setProgress(0);
 setTrajectory(generateHelixTrajectory(800));
 return;
 }
 setFile(f);
-setVideoUrl(URL.createObjectURL(f));
+// setVideoUrl(URL.createObjectURL(f));
 setProgress(0);
 // hide demo until processed for this file
 setTrajectory(null);
@@ -52,7 +52,7 @@ return (
   <section className="section">
   <div className="container-x space-y-4">
   <div className="inline-flex items-center gap-2 badge">
-  <span>Master's Thesis — The Pennsylvania State University</span>
+  <span>Master&apos;s Thesis — The Pennsylvania State University</span>
   </div>
   <h1 className="text-4xl md:text-6xl">Human Tracking In 3D Space Through Monocular Vision</h1>
   <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ return (
 <div className="container-x">
 <SectionHeading title="Overview" />
 <div className="card card-pad mt-6">
-<p className="text-neutral-300">This is my Master's Thesis, I worked on it for a little over a year. The thesis focuses on the object tracking problem in computer vision. Specifically Tracking people/objects in 3D space without the use of special equipment for depth estimation. That is, just using images and videos from a regular smartphone camera, the program can accurately calculate the location of the subject in the 3D surroundings that it exists in.
+<p className="text-neutral-300">This is my Master&apos;s Thesis, I worked on it for a little over a year. The thesis focuses on the object tracking problem in computer vision. Specifically Tracking people/objects in 3D space without the use of special equipment for depth estimation. That is, just using images and videos from a regular smartphone camera, the program can accurately calculate the location of the subject in the 3D surroundings that it exists in.
 </p>
 </div>
 </div>

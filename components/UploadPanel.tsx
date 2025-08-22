@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useDropzone } from "react-dropzone";
+import { useDropzone, type FileRejection } from "react-dropzone";
 
 type Props = {
   onPick: (file?: File) => void;
@@ -18,7 +18,7 @@ export default function UploadPanel({
   const [error, setError] = useState<string | null>(null);
 
   const onDrop = useCallback(
-    (accepted: File[], rejections: any[]) => {
+    (accepted: File[], rejections: FileRejection[]) => {
       setError(null);
 
       if (rejections?.length) {
