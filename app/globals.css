@@ -19,6 +19,36 @@
   }
 }
 
+@layer base {
+  h1, h2, h3, h4 { @apply font-semibold tracking-tight; }
+}
+
+@layer components {
+  /* Centered container with proper side paddings */
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8; }
+
+  /* Vertical rhythm for sections */
+  .section { @apply py-16 sm:py-20; }
+
+  /* Card + padding tokens */
+  .card     { @apply bg-neutral-900/70 backdrop-blur rounded-2xl border border-neutral-800 shadow-lg; }
+  .card-pad { @apply p-5 sm:p-6 lg:p-8; }
+
+  .btn       { @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium transition; }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium transition
+           bg-blue-500 hover:bg-blue-400 text-white shadow shadow-blue-500/20;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium transition
+           border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-900/70;
+  }
+
+  .badge { @apply text-xs px-2 py-1 rounded-lg bg-neutral-800 border border-neutral-700; }
+}
+
+html { scroll-behavior: smooth; }
+
 body {
   background: var(--background);
   color: var(--foreground);

@@ -1,0 +1,1 @@
+export type TrajectoryPoint = [number, number, number];
